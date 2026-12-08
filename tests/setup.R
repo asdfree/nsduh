@@ -1,12 +1,22 @@
 # drinking and thinking
 # about your first time, were you
 # smoking and joking?
+library(curl)
+
+h <- new_handle()
+
+handle_setopt(
+	h ,
+	useragent = "Mozilla/5.0 (compatible; data-download/1.0)" ,
+	http_version = 1L
+)
+
 zip_tf <- tempfile()
 
 zip_url <-
 	"https://www.samhsa.gov/data/system/files/media-puf-file/nsduh-2023-ds0001-bndl-data-r_v2.zip"
-	
-download.file( zip_url , zip_tf , mode = 'wb' )
+
+curl_download( zip_url , zip_tf , mode = 'wb' , handle = h )
 
 nsduh_rdata <- unzip( zip_tf , exdir = tempdir() )
 
