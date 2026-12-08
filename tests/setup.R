@@ -58,7 +58,6 @@ nsduh_design <-
 				levels = 1:3 ,
 				labels = c( "large metro" , "small metro" , "nonmetro" )
 			)
-			
 	)
 sum( weights( nsduh_design , "sampling" ) != 0 )
 
